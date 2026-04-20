@@ -1,0 +1,429 @@
+/* ОБЩИЕ НАСТРОЙКИ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    height: 100vh;
+    background: url('sakura.jpg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    display: flex;
+    align-items: center;
+    padding: 20px 30px; /* Отступы от краев экрана */
+    gap: 25px; /* Расстояние между меню и контентом */
+    overflow: hidden;
+}
+
+/* КОНТЕЙНЕР ДЛЯ ВСЕГО (если используешь) */
+.container {
+    display: flex;
+    width: 100%;
+    height: 100%;
+    align-items: center;
+    gap: 25px;
+}
+
+/* МЕНЮ (SIDEBAR) */
+.sidebar {
+    width: 280px;
+    min-width: 280px;
+    height: 90vh;
+    background: rgba(24, 16, 24, 0.45);
+    backdrop-filter: blur(25px);
+    -webkit-backdrop-filter: blur(25px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* ЛОГОТИП */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    color: white;
+    font-size: 26px;
+    font-weight: 800;
+    margin-bottom: 35px;
+    padding-left: 10px;
+}
+
+.logo-icon {
+    width: 38px;
+    height: 38px;
+    background: #ff00ff;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(255, 0, 255, 0.6);
+}
+
+.section-title {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 12px;
+    font-weight: 600;
+    margin: 20px 0 10px 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* КНОПКИ МЕНЮ */
+.nav-item {
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    color: rgba(255, 255, 255, 0.7);
+    padding: 12px 16px;
+    border-radius: 15px;
+    margin-bottom: 4px;
+    font-size: 15px;
+    transition: all 0.2s ease;
+    border: 1px solid transparent;
+    background: transparent;
+}
+
+.nav-item i {
+    width: 25px;
+    font-size: 17px;
+    margin-right: 10px;
+}
+
+/* СОСТОЯНИЕ: НАВЕДЕНИЕ (только для неактивных) */
+.nav-item:hover:not(.active) {
+    background: rgba(255, 255, 255, 0.07);
+    color: #fff;
+    transform: translateX(5px);
+}
+
+/* СОСТОЯНИЕ: АКТИВНАЯ КНОПКА */
+.nav-item.active {
+    background: rgba(255, 255, 255, 0.12) !important;
+    backdrop-filter: blur(10px);
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    transform: none !important;
+}
+
+/* ОКНО КОНТЕНТА (ПРАВАЯ ЧАСТЬ) */
+.main-content {
+    flex: 1;
+    height: 90vh;
+    background: rgba(20, 15, 20, 0.4);
+    backdrop-filter: blur(30px);
+    border-radius: 35px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 45px;
+    color: white;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+    overflow-y: auto;
+}
+
+/* СТИЛИ ВКЛАДОК */
+.tab-content {
+    display: none; /* Скрыты по умолчанию */
+    animation: fadeIn 0.5s ease;
+}
+
+.tab-content.active {
+    display: block; /* Показываем активную */
+}
+
+.tab-content h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    background: linear-gradient(90deg, #fff, #ffccff);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.tab-content p {
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 17px;
+}
+
+/* АНИМАЦИЯ */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* СТРЕЛОЧКА ДЛЯ ССЫЛОК */
+.external::after {
+    content: "\f08e";
+    font-family: "Font Awesome 6 Free";
+    font-weight: 900;
+    margin-left: auto;
+    font-size: 12px;
+    opacity: 0.4;
+}
+
+/* --- СТИЛИ ДЛЯ ПРОФИЛЯ --- */
+
+.profile-header {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    backdrop-filter: blur(10px);
+}
+
+.profile-main {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.avatar-box {
+    width: 85px;
+    height: 85px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15); /* Чистый белый контур */
+    border-radius: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 35px;
+    font-weight: 700;
+    color: #fff;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.username {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #fff;
+}
+
+.info-row {
+    display: flex;
+    gap: 15px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.profile-metrics {
+    display: flex;
+    gap: 12px;
+}
+
+.metric-item {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.metric-item i {
+    color: rgba(255, 255, 255, 0.8); /* Белые иконки вместо желтых */
+}
+
+.metric-item.nbi .nbi-label {
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.metric-item.nbi .nbi-value {
+    color: #00ffa3; /* Зеленый оставляем для игровых показателей */
+    margin-left: 5px;
+}
+
+/* ВКЛАДКИ ПРОФИЛЯ */
+.profile-tabs {
+    display: flex;
+    gap: 5px;
+    margin-bottom: 20px;
+}
+
+.p-tab {
+    background: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.5);
+    padding: 10px 18px;
+    cursor: pointer;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: 0.3s ease;
+    border-radius: 12px;
+}
+
+.p-tab.active {
+    background: rgba(255, 255, 255, 0.1); /* Стеклянный белый фон */
+    color: #fff;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.p-tab:hover:not(.active) {
+    color: #fff;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+/* КАРТОЧКА НАСТРОЕК */
+.settings-card {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 20px;
+    padding: 30px;
+    backdrop-filter: blur(15px);
+}
+
+.settings-card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #fff;
+}
+
+.settings-subtitle {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.35);
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+/* ФОРМА НАСТРОЕК */
+.settings-form {
+    display: flex;
+    gap: 15px;
+}
+
+.settings-input {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.25);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 12px 20px;
+    color: #fff;
+    font-size: 15px;
+    outline: none;
+    transition: 0.3s;
+}
+
+.settings-input:focus {
+    border-color: rgba(255, 255, 255, 0.3);
+    background: rgba(0, 0, 0, 0.35);
+}
+
+/* КНОПКА СОХРАНИТЬ (СТИЛЬ SAKURA WHITE) */
+/* КНОПКА СОХРАНИТЬ (ИСПРАВЛЕННАЯ АНИМАЦИЯ) */
+.settings-save-btn {
+    /* Базовые стили (оставляем как есть) */
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #fff;
+    padding: 12px 28px;
+    border-radius: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    outline: none;
+
+    /* --- ВОТ КЛЮЧЕВОЕ ИСПРАВЛЕНИЕ --- */
+    /* Transition должен быть здесь, в базовом стиле. 
+       Тогда он работает и при наведении, и ПРИ УБИРАНИИ КУРСОРA. */
+    transition: background 0.3s ease-in-out, border-color 0.3s ease-in-out, transform 0.3s ease !important;
+}
+
+.settings-save-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
+    border-color: rgba(255, 255, 255, 0.5);
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    transform: translateY(-1px);
+}
+
+.settings-save-btn:active {
+    transform: translateY(0);
+}
+
+/* КАРТОЧКА ИГРЫ (Цвет в точности как у правой панели) */
+.game-card {
+    /* Используем тот же цвет и прозрачность, что и у .settings-card правой панели */
+    background: rgba(20, 15, 20, 0.4); 
+    backdrop-filter: blur(30px);
+    -webkit-backdrop-filter: blur(30px);
+    
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 25px; /* Скругление как у основных блоков */
+    padding: 25px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    margin-bottom: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s ease;
+}
+
+.game-card:hover {
+    transform: translateY(-2px);
+    background: rgba(255, 255, 255, 0.03); /* Легкий отсвет при наведении */
+}
+
+/* Фикс текста внутри карточки для лучшей читаемости на темном фоне */
+.g-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.g-sub {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+    line-height: 1.4;
+}
+
+.white {
+    color: #ffffff;
+    font-weight: 600;
+}
+
+/* ELO блок */
+.g-elo-box {
+    text-align: right;
+}
+
+.g-elo-val {
+    color: #00ffa3; /* Твой фирменный зеленый неон */
+    font-size: 28px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.g-elo-label {
+    font-size: 10px;
+    color: rgba(255, 255, 255, 0.3);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-top: 5px;
+}
+
+/* --- Эффекты для карточек игр --- */
+
+/* 1. Базовое состояние карточки (светлое) */
+.game-card {
+    background: rgba(255, 255, 255, 0.05) !important; /* Прозрачный белый */
+    transition: background 0.4s ease, box-shadow 0.4s ease, transform 0.3s ease !important;
+    cursor: pointer;
+}
+
+/* 2. Состояние при наведении (Затемнение) */
+.game-card:hover {
+    background: rgba(0, 0, 0, 0.5) !important; /* Темный фон */
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
